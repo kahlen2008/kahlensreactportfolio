@@ -1,0 +1,49 @@
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
+import Navbar from './Navbar.jsx'
+import Footer from './Footer.jsx'
+
+/**
+ * Shared layout for every route: navbar on top, footer at the bottom,
+ * and the current page rendered in between by <Outlet />.
+ */
+export default function Layout() {
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+
+  // The home page has its own dark "portal" theme, scoped to body.home in home.css
+  useEffect(() => {
+    document.body.classList.toggle('home', isHome)
+  }, [isHome])
+
+  // A new page should start at the top, like a normal page load would
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  // Fade sections in as they scroll into view (the .reveal class in style.css).
+  // Runs again on every route change so the new page's sections are observed.
+  useEffect(() => {
+    const sections = document.querySelectorAll('.reveal')
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('active')
+        })
+      },
+      { threshold: 0.05, rootMargin: '0px 0px -50px 0px' },
+    )
+    sections.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [pathname])
+
+  return (
+    <>
+      <Navbar />
+      <main className={isHome ? 'page page--home' : 'page'}>
+        <Outlet />
+      </main>
+      <Footer />
+    </>
+  )
+}

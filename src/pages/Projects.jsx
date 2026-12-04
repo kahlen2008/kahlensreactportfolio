@@ -1,4 +1,8 @@
 import { useCallback, useState } from 'react'
+import { Link } from 'react-router-dom'
+import useFetch from '../hooks/useFetch.js'
+import { githubUrls, formatDate } from '../github.js'
+import FetchStatus from '../components/FetchStatus.jsx'
 import { projects, filterTechnologies } from '../data.js'
 import { asset } from '../asset.js'
 import ProjectCard from '../components/ProjectCard.jsx'
@@ -48,11 +52,85 @@ export default function Projects() {
         </div>
       </section>
 
+      <GitHubRepos />
+
       <ImageViewer
         src={viewing ? asset(viewing.image) : null}
         alt={viewing ? `Enlarged ${viewing.imageAlt}` : ''}
         onClose={closeViewer}
       />
     </>
+  )
+}
+
+/**
+ * Every public repo on my GitHub, fetched live from the GitHub API.
+ * The language buttons filter the list with useState + .filter().
+ */
+function GitHubRepos() {
+  const { data: repos, loading, error } = useFetch(githubUrls.repos)
+  const [language, setLanguage] = useState('All')
+
+  const all = repos ?? []
+  const languages = [...new Set(all.map((repo) => repo.language).filter(Boolean))].sort()
+  const shown = language === 'All' ? all : all.filter((repo) => repo.language === language)
+
+  return (
+    <section className="section reveal" aria-labelledby="repos-heading">
+      <div className="section-title" style={{ marginBottom: '1rem' }}>
+        <h2 id="repos-heading">GitHub Repositories</h2>
+      </div>
+      <p className="repos-intro">
+        Pulled live from the GitHub API, so this list updates itself whenever I create or push to a repo.
+      </p>
+
+      <FetchStatus loading={loading} error={error} what="my repositories" />
+
+      {repos && (
+        <>
+          <div className="filter-bar" role="toolbar" aria-label="Filter repositories by language">
+            {['All', ...languages].map((lang) => (
+              <button
+                type="button"
+                key={lang}
+                className={`filter-btn ${language === lang ? 'active' : ''}`}
+                aria-pressed={language === lang}
+                onClick={() => setLanguage(lang)}
+              >
+                {lang}{' '}
+                <span className="count">
+                  ({lang === 'All' ? all.length : all.filter((repo) => repo.language === lang).length})
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="repo-grid" key={language}>
+            {shown.map((repo) => (
+              <RepoCard repo={repo} key={repo.id} />
+            ))}
+          </div>
+        </>
+      )}
+    </section>
+  )
+}
+
+function RepoCard({ repo }) {
+  return (
+    <Link to={`/projects/${repo.name}`} className="luxe-card repo-card card-enter">
+      <div className="repo-card-top">
+        <i className="fas fa-book-bookmark" aria-hidden="true"></i>
+        <h3>{repo.name}</h3>
+      </div>
+      <p>{repo.description || 'No description yet.'}</p>
+      <div className="repo-meta">
+        {repo.language && <span className="tech-badge">{repo.language}</span>}
+        <span>
+          <i className="fas fa-star" aria-hidden="true"></i> {repo.stargazers_count}
+        </span>
+        <span>Updated {formatDate(repo.pushed_at)}</span>
+      </div>
+    </Link>
   )
 }

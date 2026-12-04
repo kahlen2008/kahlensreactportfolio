@@ -3,10 +3,10 @@ import { asset } from '../asset.js'
 
 /**
  * One project card on the Projects page.
- * The title and "View Details" button both link to /projects/:id.
+ * The title and "View Details" button both link to /projects/case-study/:id.
  */
 export default function ProjectCard({ project, onImageClick }) {
-  const detailPath = `/projects/${project.id}`
+  const detailPath = `/projects/case-study/${project.id}`
 
   return (
     <article className="luxe-card project-card card-enter">

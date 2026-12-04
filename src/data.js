@@ -2,7 +2,7 @@
  * All portfolio project content lives here, not in the JSX.
  *
  * - The Projects page maps over `projects` to draw one card per project.
- * - Each `id` becomes a detail page URL: /projects/<id>.
+ * - Each `id` becomes a detail page URL: /projects/case-study/<id>.
  * - Projects with a `caseStudy` get the full case study on their detail page;
  *   the others get a shorter summary page built from the card fields.
  *
@@ -417,6 +417,36 @@ export const skillGroups = [
       { label: 'Teamwork & Mentoring', desc: 'Collaborating effectively across disciplines and mentoring emerging talent to foster collective growth.' },
       { label: 'Time Management', desc: 'Managing project timelines with high precision, ensuring every deliverable meets the standard of excellence.' },
       { label: 'Strategic Planning', desc: 'Aligning technical engineering with long-term goals for outcomes that prioritise both scalability and impact.' },
+    ],
+  },
+]
+
+// Awards page: one group per category. `tone` picks the icon and tag colour
+// (gold, silver, blue, violet → .award-row-icon--<tone> in style.css)
+export const awardGroups = [
+  {
+    title: 'Technology',
+    awards: [
+      { year: '2026', title: 'AWS GenAI CloudQuest Tournament', tag: 'Winner', tone: 'gold', icon: 'fas fa-trophy' },
+    ],
+  },
+  {
+    title: 'Taekwondo',
+    awards: [
+      { year: '2024–26', title: 'Singapore National Poomsae Championships', tag: 'Silver ×3', tone: 'silver', icon: 'fas fa-medal' },
+      { year: '2023', title: '16th National Taekwondo Poomsae Ambassador Championships', tag: 'Silver', tone: 'silver', icon: 'fas fa-medal' },
+    ],
+  },
+  {
+    title: 'Academic & Character',
+    awards: [
+      { year: '2026', title: 'Director’s List (AY26/27 Semester 1)', tag: 'Director’s List', tone: 'blue', icon: 'fas fa-graduation-cap' },
+      { year: '2026', title: 'Edusave Award of Academic Achievement', tag: 'Academic', tone: 'blue', icon: 'fas fa-scroll' },
+      { year: '2024', title: 'Dean’s List Award for Bilingualism', tag: 'Dean’s List', tone: 'blue', icon: 'fas fa-scroll' },
+      { year: '2024', title: 'PL Excellence Award (Merit)', tag: 'Merit', tone: 'blue', icon: 'fas fa-scroll' },
+      { year: '2022', title: 'Paya Lebar Methodist Church 90th Anniversary Award', tag: 'Character', tone: 'violet', icon: 'fas fa-hands-helping' },
+      { year: '2021', title: 'Dean’s List Award (Character Excellence)', tag: 'Character', tone: 'violet', icon: 'fas fa-star' },
+      { year: '2021', title: 'Edusave Character Award (ECHA)', tag: 'Character', tone: 'violet', icon: 'fas fa-award' },
     ],
   },
 ]

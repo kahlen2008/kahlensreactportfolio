@@ -5,6 +5,8 @@ const pages = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
+  { to: '/awards', label: 'Awards' },
+  { to: '/life', label: 'Life' },
   { to: '/contact', label: 'Contact' },
 ]
 

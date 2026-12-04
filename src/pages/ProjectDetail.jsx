@@ -7,7 +7,7 @@ import usePageTitle from '../usePageTitle.js'
 const stepTones = ['', 'journey-step--violet', 'journey-step--green', 'journey-step--amber', 'journey-step--red']
 
 /**
- * /projects/:id
+ * /projects/case-study/:id  (my hand-written case studies from data.js)
  * useParams() reads the :id from the URL, then we look the project up in data.js.
  */
 export default function ProjectDetail() {
@@ -79,7 +79,7 @@ export default function ProjectDetail() {
             <Link to="/contact" className="btn btn-dark">
               Start a Dialogue <i className="fas fa-arrow-right" aria-hidden="true"></i>
             </Link>
-            <Link to={`/projects/${next.id}`} className="btn btn-outline">
+            <Link to={`/projects/case-study/${next.id}`} className="btn btn-outline">
               Next: {next.title} <i className="fas fa-chevron-right" aria-hidden="true"></i>
             </Link>
           </div>

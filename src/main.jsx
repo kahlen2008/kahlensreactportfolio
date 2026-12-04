@@ -8,7 +8,7 @@ import './styles/case-study.css'
 import './styles/react-additions.css'
 
 // basename = "/kahlensreactportfolio/" on GitHub Pages (from vite.config.js),
-// so routes like /projects/recipeplan work under the repo's sub-folder.
+// so routes like /projects/case-study/recipeplan work under the repo's sub-folder.
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter basename={import.meta.env.BASE_URL}>

@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { skillGroups } from '../data.js'
 import usePageTitle from '../usePageTitle.js'
+import useFetch from '../hooks/useFetch.js'
+import { githubUrls } from '../github.js'
+import FetchStatus from '../components/FetchStatus.jsx'
 
 export default function About() {
   usePageTitle('About')
@@ -74,6 +77,45 @@ export default function About() {
           </div>
         </div>
       </div>
+
+      <GitHubProfile />
     </section>
+  )
+}
+
+/** Live profile card, fetched from https://api.github.com/users/kahlen2008 */
+function GitHubProfile() {
+  const { data: profile, loading, error } = useFetch(githubUrls.profile)
+
+  return (
+    <div className="github-profile-wrap">
+      <h3 className="about-heading">On GitHub</h3>
+      <FetchStatus loading={loading} error={error} what="my GitHub profile" />
+
+      {profile && (
+        <div className="luxe-card github-profile">
+          <img src={profile.avatar_url} alt={`${profile.login}’s GitHub avatar`} className="github-avatar" />
+          <div className="github-profile-body">
+            <h4>{profile.name || profile.login}</h4>
+            {profile.name && <p className="github-login">@{profile.login}</p>}
+            <p className="github-bio">{profile.bio || 'Applied AI & Analytics student at Nanyang Polytechnic.'}</p>
+            <ul className="github-stats">
+              <li>
+                <strong>{profile.followers}</strong> followers
+              </li>
+              <li>
+                <strong>{profile.following}</strong> following
+              </li>
+              <li>
+                <strong>{profile.public_repos}</strong> public repos
+              </li>
+            </ul>
+          </div>
+          <a href={profile.html_url} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
+            View on GitHub <i className="fab fa-github" aria-hidden="true"></i>
+          </a>
+        </div>
+      )}
+    </div>
   )
 }

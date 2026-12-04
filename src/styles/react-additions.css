@@ -545,7 +545,71 @@ button.close-viewer {
 
 /* ---------- Repo detail ---------- */
 .repo-detail .study-hero-text h1 {
-    overflow-wrap: anywhere;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere; /* last resort on very narrow screens */
+}
+
+/* ---------- "Jump to repos" banner (Projects) ---------- */
+.repos-banner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 3rem;
+    border-radius: 20px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.08));
+    color: var(--text-main);
+    text-decoration: none;
+    transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.repos-banner:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.repos-banner-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--accent);
+}
+
+.repos-banner-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.repos-banner-text strong {
+    font-size: 1.15rem;
+}
+
+.repos-banner-text span {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.repos-banner-cta {
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#github-repos {
+    scroll-margin-top: 90px; /* keeps the heading clear of the fixed navbar */
 }
 
 .repo-detail-desc {
@@ -752,9 +816,12 @@ button.close-viewer {
         font-size: 2.6rem;
     }
 
-    .repo-detail .study-hero-text h1 {
-        font-size: 2rem;
-        letter-spacing: -1px;
+    .repos-banner {
+        flex-wrap: wrap;
+    }
+
+    .repos-banner-text {
+        flex-basis: calc(100% - 68px);
     }
 
     .life-hero h1 {

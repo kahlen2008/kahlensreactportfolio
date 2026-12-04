@@ -16,9 +16,12 @@ export default function Layout() {
     document.body.classList.toggle('home', isHome)
   }, [isHome])
 
-  // A new page should start at the top, like a normal page load would
+  // A new page should start at the top, like a normal page load would,
+  // unless the URL points at a section, e.g. /projects#github-repos
   useEffect(() => {
-    window.scrollTo(0, 0)
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1))
+    if (target) target.scrollIntoView()
+    else window.scrollTo(0, 0)
   }, [pathname])
 
   // Fade sections in as they scroll into view (the .reveal class in style.css).

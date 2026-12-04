@@ -28,7 +28,9 @@ export default function RepoDetail() {
 
       <div className="study-hero-text">
         <span className="kicker">GitHub Repository</span>
-        <h1>{name}</h1>
+        {/* Repo names are one long word, so shrink longer names to fit on one line
+            instead of letting the browser split them mid-word */}
+        <h1 style={{ fontSize: `clamp(1.25rem, ${(95 / name.length).toFixed(2)}vw, 5rem)` }}>{name}</h1>
       </div>
 
       <FetchStatus loading={repo.loading} error={repo.error} what="this repository" />

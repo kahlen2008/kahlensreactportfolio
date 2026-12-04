@@ -9,7 +9,15 @@ import ProjectCard from '../components/ProjectCard.jsx'
 import ImageViewer from '../components/ImageViewer.jsx'
 import usePageTitle from '../usePageTitle.js'
 
-const usesTech = (project, tech) => project.techStack.some((t) => t.toLowerCase() === tech.toLowerCase())
+// Smooth-scrolls to the GitHub section and puts #github-repos in the URL,
+// so the link can be shared and opens straight at the repos (see Layout.jsx)
+function scrollToRepos(e) {
+  e.preventDefault()
+  document.getElementById('github-repos')?.scrollIntoView({ behavior: 'smooth' })
+  window.history.replaceState(window.history.state, '', '#github-repos')
+}
+
+const usesTech =(project, tech) => project.techStack.some((t) => t.toLowerCase() === tech.toLowerCase())
 
 export default function Projects() {
   usePageTitle('Projects')
@@ -26,6 +34,20 @@ export default function Projects() {
   return (
     <>
       <section className="section reveal">
+        {/* The repo list is further down, so point visitors to it straight away */}
+        <a href="#github-repos" className="repos-banner" onClick={scrollToRepos}>
+          <span className="repos-banner-icon" aria-hidden="true">
+            <i className="fab fa-github"></i>
+          </span>
+          <span className="repos-banner-text">
+            <strong>GitHub Repositories</strong>
+            <span>Every public repo I have, loaded live from the GitHub API and filterable by language.</span>
+          </span>
+          <span className="repos-banner-cta">
+            Jump to repos <i className="fas fa-arrow-down" aria-hidden="true"></i>
+          </span>
+        </a>
+
         <div className="section-title" style={{ marginBottom: '2rem' }}>
           <h2>Featured Projects</h2>
         </div>
@@ -76,7 +98,7 @@ function GitHubRepos() {
   const shown = language === 'All' ? all : all.filter((repo) => repo.language === language)
 
   return (
-    <section className="section reveal" aria-labelledby="repos-heading">
+    <section className="section reveal" id="github-repos" aria-labelledby="repos-heading">
       <div className="section-title" style={{ marginBottom: '1rem' }}>
         <h2 id="repos-heading">GitHub Repositories</h2>
       </div>

@@ -159,8 +159,8 @@ function RepoCard({ repo }) {
         <span>
           <i className="fas fa-star" aria-hidden="true"></i> {repo.stargazers_count}
         </span>
-        <span>Updated {formatDate(repo.pushed_at)}</span>
       </div>
+      <p className="repo-updated">Updated {formatDate(repo.pushed_at)}</p>
       <div className="repo-card-actions">
         <Link to={detailPath} className="btn btn-dark btn-sm">
           View Details <i className="fas fa-arrow-right" aria-hidden="true"></i>

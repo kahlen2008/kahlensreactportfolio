@@ -570,6 +570,14 @@ button.close-viewer {
     color: var(--text-muted);
 }
 
+/* Last-updated date on its own line under the language and stars */
+.repo-card p.repo-updated {
+    flex: none;
+    margin-top: -0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
 /* ---------- Repo detail ---------- */
 .repo-detail .study-hero-text h1 {
     letter-spacing: -0.04em;

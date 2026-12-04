@@ -138,12 +138,20 @@ function GitHubRepos() {
   )
 }
 
+/**
+ * One repo card. Like ProjectCard, the title and "View Details" button
+ * both link to the repo's detail page at /projects/:name.
+ */
 function RepoCard({ repo }) {
+  const detailPath = `/projects/${repo.name}`
+
   return (
-    <Link to={`/projects/${repo.name}`} className="luxe-card repo-card card-enter">
+    <article className="luxe-card repo-card card-enter">
       <div className="repo-card-top">
         <i className="fas fa-book-bookmark" aria-hidden="true"></i>
-        <h3>{repo.name}</h3>
+        <h3>
+          <Link to={detailPath}>{repo.name}</Link>
+        </h3>
       </div>
       <p>{repo.description || 'No description yet.'}</p>
       <div className="repo-meta">
@@ -153,6 +161,21 @@ function RepoCard({ repo }) {
         </span>
         <span>Updated {formatDate(repo.pushed_at)}</span>
       </div>
-    </Link>
+      <div className="repo-card-actions">
+        <Link to={detailPath} className="btn btn-dark btn-sm">
+          View Details <i className="fas fa-arrow-right" aria-hidden="true"></i>
+        </Link>
+        <a
+          href={repo.html_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-outline btn-sm repo-github-btn"
+          aria-label={`${repo.name} on GitHub`}
+          title="View on GitHub"
+        >
+          <i className="fab fa-github" aria-hidden="true"></i>
+        </a>
+      </div>
+    </article>
   )
 }

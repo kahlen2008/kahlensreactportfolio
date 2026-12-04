@@ -529,6 +529,33 @@ button.close-viewer {
     overflow-wrap: anywhere;
 }
 
+.repo-card-top h3 a {
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.repo-card-top h3 a:hover {
+    color: var(--accent);
+}
+
+.repo-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.repo-card-actions .btn-dark {
+    flex: 1;
+    justify-content: center;
+}
+
+.repo-github-btn {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+    font-size: 1.1rem;
+}
+
 .repo-card p {
     color: var(--text-muted);
     flex: 1;

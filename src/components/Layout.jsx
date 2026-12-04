@@ -20,8 +20,21 @@ export default function Layout() {
   // unless the URL points at a section, e.g. /projects#github-repos
   useEffect(() => {
     const target = window.location.hash && document.getElementById(window.location.hash.slice(1))
-    if (target) target.scrollIntoView()
-    else window.scrollTo(0, 0)
+    if (!target) {
+      window.scrollTo(0, 0)
+      return
+    }
+    // Fonts and icons that finish loading later make the page taller above the
+    // target, so scroll again once they're in to land in the right place.
+    let cancelled = false
+    const scroll = () => !cancelled && target.scrollIntoView()
+    scroll()
+    document.fonts?.ready.then(scroll)
+    if (document.readyState !== 'complete') window.addEventListener('load', scroll, { once: true })
+    return () => {
+      cancelled = true
+      window.removeEventListener('load', scroll)
+    }
   }, [pathname])
 
   // Fade sections in as they scroll into view (the .reveal class in style.css).

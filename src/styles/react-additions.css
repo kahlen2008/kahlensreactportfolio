@@ -610,6 +610,9 @@ button.close-viewer {
 
 #github-repos {
     scroll-margin-top: 90px; /* keeps the heading clear of the fixed navbar */
+    /* At least a screen tall, so /projects#github-repos can scroll the heading
+       to the top even while the repos are still loading */
+    min-height: calc(100vh - 90px);
 }
 
 .repo-detail-desc {

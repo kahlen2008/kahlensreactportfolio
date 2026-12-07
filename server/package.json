@@ -1,0 +1,19 @@
+{
+  "name": "kahlensreactportfolio-api",
+  "version": "1.0.0",
+  "description": "Node.js API for Kahlen's React portfolio: contact form messages and server status",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "kahlen2008",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}

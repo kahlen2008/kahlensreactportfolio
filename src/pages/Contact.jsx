@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { links } from '../data.js'
 import { asset } from '../asset.js'
+import { checkHealth, sendContactMessage } from '../api.js'
 import usePageTitle from '../usePageTitle.js'
 
 const INITIAL = { name: '', email: '', message: '' }
@@ -25,13 +26,29 @@ function validate(form) {
 /**
  * React-controlled contact form: every input's value comes from state,
  * and onChange writes each keystroke back into that state.
- * On a valid submit the form data is logged to the console.
+ * On a valid submit the message is POSTed to my Node.js server on Render,
+ * which checks it again and saves it with fs.
  */
 function ContactForm() {
   const [form, setForm] = useState(INITIAL)
   const [errors, setErrors] = useState({})
   const [sentTo, setSentTo] = useState(null) // sender's name after a successful submit
+  const [sending, setSending] = useState(false)
+  const [slow, setSlow] = useState(false) // true while a sleeping server is waking up
+  const [sendError, setSendError] = useState('')
+  const [server, setServer] = useState('checking') // 'checking' | 'online' | 'offline'
   const thanksRef = useRef(null)
+
+  // Start waking the Render server as soon as the page opens
+  useEffect(() => {
+    let active = true
+    checkHealth()
+      .then(() => active && setServer('online'))
+      .catch(() => active && setServer('offline'))
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     if (sentTo) thanksRef.current?.focus()
@@ -44,8 +61,10 @@ function ContactForm() {
     setErrors((prev) => ({ ...prev, [name]: '' })) // clear that field's error while typing
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault() // stop the browser reloading the page
+    if (sending) return
+    setSendError('')
     const found = validate(form)
     if (Object.keys(found).length) {
       setErrors(found)
@@ -58,13 +77,28 @@ function ContactForm() {
       name: form.name.trim(),
       email: form.email.trim(),
       message: form.message.trim(),
-      submittedAt: new Date().toISOString(),
     }
-    console.log('Contact form submitted:', submission)
 
-    setSentTo(submission.name)
-    setForm(INITIAL)
-    setErrors({})
+    setSending(true)
+    const slowTimer = setTimeout(() => setSlow(true), 4000)
+    try {
+      const reply = await sendContactMessage(submission)
+      setServer('online')
+      setSentTo(reply.name)
+      setForm(INITIAL)
+      setErrors({})
+    } catch (err) {
+      if (err.fieldErrors) setErrors(err.fieldErrors)
+      setSendError(
+        err.name === 'AbortError' || err instanceof TypeError
+          ? "Couldn't reach the server. Please try again in a minute, or connect with me on LinkedIn."
+          : err.message,
+      )
+    } finally {
+      clearTimeout(slowTimer)
+      setSending(false)
+      setSlow(false)
+    }
   }
 
   function sendAnother() {
@@ -81,7 +115,7 @@ function ContactForm() {
         <h3 className="modal-title" ref={thanksRef} tabIndex={-1}>
           Thank you, {sentTo}!
         </h3>
-        <p className="modal-text">Your message has been received. (It was logged to the browser console.)</p>
+        <p className="modal-text">Your message reached my Node.js server and has been saved. I'll get back to you soon.</p>
         <button type="button" className="btn btn-dark contact-btn" onClick={sendAnother}>
           SEND ANOTHER MESSAGE
         </button>
@@ -117,9 +151,27 @@ function ContactForm() {
         )
       })}
 
-      <button type="submit" className="btn btn-dark contact-btn">
-        SEND MESSAGE <i className="fas fa-paper-plane" style={{ marginLeft: 10 }} aria-hidden="true"></i>
+      <button type="submit" className="btn btn-dark contact-btn" disabled={sending}>
+        {sending ? 'SENDING…' : 'SEND MESSAGE'}
+        <i className={`fas ${sending ? 'fa-spinner fa-spin' : 'fa-paper-plane'}`} style={{ marginLeft: 10 }} aria-hidden="true"></i>
       </button>
+
+      <div className="contact-status" role="status" aria-live="polite">
+        {sendError ? (
+          <span className="contact-status-error">{sendError}</span>
+        ) : slow ? (
+          'Waking up the server. This can take up to a minute after it has been idle…'
+        ) : (
+          <>
+            <span className={`status-dot ${server}`} aria-hidden="true"></span>
+            {server === 'online'
+              ? 'Node.js server online (Render)'
+              : server === 'offline'
+                ? 'Server is unreachable right now'
+                : 'Connecting to the Node.js server…'}
+          </>
+        )}
+      </div>
     </form>
   )
 }

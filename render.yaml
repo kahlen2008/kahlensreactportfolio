@@ -1,0 +1,14 @@
+# Render Blueprint: tells Render how to run the Node.js API in server/.
+# The React site itself is still built and hosted by GitHub Pages.
+services:
+  - type: web
+    name: kahlensreactportfolio-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://kahlen2008.github.io,http://localhost:5173

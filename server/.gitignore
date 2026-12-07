@@ -1,0 +1,4 @@
+node_modules/
+.env
+# Messages people send through the contact form stay private
+data/

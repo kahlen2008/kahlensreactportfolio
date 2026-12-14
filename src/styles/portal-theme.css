@@ -1,0 +1,565 @@
+/*
+   PORTAL THEME — carries the home intro's look to every other page:
+   the blue blueprint-grid stage, white cards with soft shadows and
+   yellow pill labels.
+   Scoped to body:not(.home), so the home page itself is untouched.
+   Loaded last (main.jsx) so it wins over style.css / react-additions.css.
+*/
+
+body:not(.home) {
+    --portal-blue: #2563eb;
+    --ink: #0a0a0a;
+    --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    --card-shadow-hover: 0 16px 36px rgba(15, 23, 42, 0.22);
+    --card-border: 1px solid rgba(15, 23, 42, 0.08);
+
+    /* Page-level colours (on the blue) */
+    --bg-main: var(--portal-blue);
+    --text-main: #ffffff;
+    --text-muted: #eef2ff;          /* 4.6:1 on the blue */
+    --accent: #fef3c7;              /* pale yellow, readable on the blue */
+    --accent-yellow: #facc15;
+    --border: rgba(255, 255, 255, 0.35);
+
+    background: var(--portal-blue) !important;
+    background-color: var(--portal-blue) !important;
+}
+
+/* Same blueprint grid as the intro, fixed behind the page */
+body:not(.home)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, #000 35%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 35%, transparent 85%);
+}
+
+/* ---------- Navigation ---------- */
+/* Solid, so the page doesn't show through it when scrolling */
+body:not(.home) .nav-bar {
+    background: var(--portal-blue);
+}
+
+body:not(.home) .nav-bar.scrolled {
+    background: var(--portal-blue);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.15);
+}
+
+body:not(.home) .nav-links a {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+body:not(.home) .nav-links a.active {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-yellow);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 8px;
+}
+
+@media (max-width: 768px) {
+    body:not(.home) .nav-links {
+        background: var(--portal-blue);
+    }
+}
+
+/* ---------- Type ---------- */
+body:not(.home) .section-title h2,
+body:not(.home) .about-heading,
+body:not(.home) .contact-heading,
+body:not(.home) .life-heading,
+body:not(.home) .study-hero-text h1 {
+    text-shadow: 0 2px 16px rgba(15, 23, 42, 0.18);
+}
+
+/* Kickers: a flat yellow pill, no shadow or tilt */
+body:not(.home) .kicker,
+body:not(.home) .hero-sub,
+body:not(.home) .award-group-title {
+    display: inline-block;
+    width: auto;
+    font-family: var(--font);
+    background: var(--accent-yellow);
+    color: var(--ink);
+    border: none;
+    border-radius: 999px;
+    box-shadow: none;
+    padding: 0.4rem 0.95rem;
+}
+
+body:not(.home) .award-group-title span {
+    color: rgba(10, 10, 10, 0.7);
+}
+
+body:not(.home) .back-link,
+body:not(.home) .overview-kicker {
+    font-family: var(--font);
+}
+
+/* ---------- White cards ---------- */
+body:not(.home) :is(
+    .luxe-card, .award-card, .stat-item, .tech-item, .journey-card,
+    .detail-item, .impact-item, .award-row, .study-stat, .tech-detail-card,
+    .toolkit-panel, .toolkit-card, .journey-step, .journey-point, .study-cta,
+    .repos-banner, .modal-content, .role-tag
+),
+body:not(.home) .skills-showcase > span {
+    /* Inside a white card, switch the palette back to dark-on-light */
+    --text-main: var(--ink);
+    --text-muted: #475569;
+    --accent: #1d4ed8;
+    --bg-soft: #f1f5f9;
+    --bg-main: #f1f5f9;
+    --border: rgba(10, 10, 10, 0.15);
+
+    background: #fff;
+    color: var(--ink);
+    border: var(--card-border);
+    box-shadow: var(--card-shadow);
+}
+
+/* Cards nested in another card (e.g. a journey-point in a journey-step) */
+body:not(.home) :is(.journey-step, .toolkit-panel) :is(.journey-point, .toolkit-card) {
+    background: #f8fafc;
+    box-shadow: none;
+}
+
+body:not(.home) :is(
+    .luxe-card, .award-card, .stat-item, .tech-item, .detail-item,
+    .impact-item, .award-row, .study-stat, .tech-detail-card, .toolkit-card,
+    .repos-banner, .role-tag
+):hover,
+body:not(.home) .skills-showcase > span:hover {
+    background: #fff;
+    border-color: rgba(15, 23, 42, 0.08);
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+body:not(.home) .tech-item.active {
+    background: #fef9c3;
+    border-color: var(--accent-yellow);
+    box-shadow: var(--card-shadow-hover);
+}
+
+body:not(.home) .journey-card.expanded {
+    background: #fff;
+    border: var(--card-border);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* Dark cards: kept black for contrast */
+body:not(.home) :is(.expertise-card, .overview-card, .tech-detail-inner) {
+    --text-main: #fff;
+    --text-muted: #cbd5e1;
+    --accent: #facc15;
+    --bg-soft: #1c1c1f;
+    --border: rgba(255, 255, 255, 0.15);
+
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    box-shadow: 0 16px 40px rgba(10, 10, 10, 0.3);
+}
+
+body:not(.home) .expertise-card:hover {
+    background: var(--ink);
+    transform: none;
+    box-shadow: 0 16px 40px rgba(10, 10, 10, 0.3);
+}
+
+/* Images and video: soft shadow, no frame */
+body:not(.home) :is(.study-screenshot, .study-video, .life-photo, .video-player) {
+    border: none;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+/* ---------- Things inside the white cards ---------- */
+body:not(.home) .tech-badge {
+    background: #f1f5f9;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    color: var(--ink);
+    font-family: var(--font);
+}
+
+body:not(.home) .project-highlight,
+body:not(.home) .project-highlight i {
+    color: #92400e;
+}
+
+body:not(.home) .award-row-icon--gold { background: #fde68a; color: #92400e; }
+body:not(.home) .award-row-icon--silver { background: #e2e8f0; color: #334155; }
+body:not(.home) .award-row-icon--blue { background: #bfdbfe; color: #1e40af; }
+body:not(.home) .award-row-icon--violet { background: #ddd6fe; color: #5b21b6; }
+
+body:not(.home) .award-row-tag--gold { color: #92400e; }
+body:not(.home) .award-row-tag--silver { color: #334155; }
+body:not(.home) .award-row-tag--blue { color: #1e40af; }
+body:not(.home) .award-row-tag--violet { color: #5b21b6; }
+
+body:not(.home) .award-badge--winner { background: #fde68a; color: #92400e; border-color: transparent; }
+body:not(.home) .award-badge--silver { background: #e2e8f0; color: #334155; border-color: transparent; }
+body:not(.home) .award-badge--academic { background: #bfdbfe; color: #1e40af; border-color: transparent; }
+body:not(.home) .award-badge--character { background: #ddd6fe; color: #5b21b6; border-color: transparent; }
+body:not(.home) .award-badge--community { background: #bbf7d0; color: #166534; border-color: transparent; }
+body:not(.home) .award-badge--participation { background: #f1f5f9; color: #334155; border-color: transparent; }
+
+body:not(.home) .repos-banner-icon {
+    background: #dbeafe;
+    border: none;
+}
+
+body:not(.home) .commit-meta code {
+    color: #92400e;
+}
+
+/* ---------- Buttons ---------- */
+body:not(.home) .btn-dark {
+    background: #fff;
+    color: var(--ink) !important;
+    border: 1px solid #fff;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.15);
+}
+
+body:not(.home) .btn-dark:hover {
+    background: var(--accent-yellow);
+    border-color: var(--accent-yellow);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(250, 204, 21, 0.35);
+}
+
+body:not(.home) .btn-outline {
+    border: 1.5px solid rgba(255, 255, 255, 0.85);
+    color: #fff !important;
+}
+
+body:not(.home) .btn-outline:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--portal-blue) !important;
+}
+
+/* Inside a white card: dark button */
+body:not(.home) :is(.luxe-card, .study-cta, .modal-content) .btn-dark {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff !important;
+    box-shadow: none;
+}
+
+body:not(.home) :is(.luxe-card, .study-cta, .modal-content) .btn-dark:hover {
+    background: var(--accent-yellow);
+    border-color: var(--accent-yellow);
+    color: var(--ink) !important;
+    box-shadow: 0 10px 24px rgba(250, 204, 21, 0.35);
+}
+
+body:not(.home) :is(.luxe-card, .study-cta, .modal-content) .btn-outline {
+    border-color: rgba(15, 23, 42, 0.25);
+    color: var(--ink) !important;
+}
+
+body:not(.home) :is(.luxe-card, .study-cta, .modal-content) .btn-outline:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff !important;
+}
+
+/* Black cards keep the light buttons */
+body:not(.home) :is(.expertise-card, .overview-card) .btn-dark {
+    background: #fff;
+    border-color: #fff;
+    color: var(--ink) !important;
+}
+
+/* Filter pills */
+body:not(.home) .filter-btn {
+    background: #fff;
+    color: var(--ink);
+    border: 1px solid transparent;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    font-family: var(--font);
+}
+
+body:not(.home) .filter-btn:hover {
+    border-color: transparent;
+    color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+}
+
+body:not(.home) .filter-btn.active {
+    background: var(--accent-yellow);
+    border-color: var(--accent-yellow);
+    box-shadow: 0 6px 16px rgba(250, 204, 21, 0.35);
+}
+
+/* Skill tags sit inside the black expertise card */
+body:not(.home) .expertise-card .skill-tag.active {
+    background: var(--accent-yellow);
+    border-color: var(--accent-yellow);
+    color: var(--ink);
+}
+
+/* ---------- Contact form ---------- */
+body:not(.home) #contactForm input,
+body:not(.home) #contactForm textarea,
+body:not(.home) .contact-form input,
+body:not(.home) .contact-form textarea {
+    background: #fff;
+    color: var(--ink);
+    border: 1.5px solid #cbd5e1;
+    box-shadow: none;
+}
+
+body:not(.home) #contactForm input:focus,
+body:not(.home) #contactForm textarea:focus,
+body:not(.home) .contact-form input:focus,
+body:not(.home) .contact-form textarea:focus {
+    background: #fff;
+    border-color: var(--portal-blue);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+body:not(.home) #contactForm .form-group.error textarea,
+body:not(.home) #contactForm .form-group.error input,
+body:not(.home) .form-group.error textarea,
+body:not(.home) .form-group.error input {
+    background: #fef2f2 !important;
+    color: var(--ink) !important;
+    border-color: #b91c1c !important;
+}
+
+body:not(.home) .error-message,
+body:not(.home) .contact-send-error,
+body:not(.home) .contact-status-error {
+    color: #fecaca;
+}
+
+body:not(.home) .luxe-card :is(.error-message, .contact-send-error, .contact-status-error) {
+    color: #b91c1c;
+}
+
+body:not(.home) .fetch-status--error {
+    color: #fecaca;
+}
+
+/* ---------- Footer: the same black as the inside of the portal ---------- */
+/* Footer: same blue as the page, set apart by a thin light line */
+body:not(.home) footer {
+    position: relative;
+    z-index: 1;
+    background: var(--portal-blue);
+    color: #dbeafe;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+body:not(.home) footer a:hover {
+    color: var(--accent-yellow) !important;
+}
+
+/* ---------- Awards: each row is its own card ---------- */
+body:not(.home) .award-group-title {
+    margin-bottom: 1.25rem;
+}
+
+body:not(.home) .award-row {
+    padding: 1rem 1.5rem;
+    margin-bottom: 0.9rem;
+    border-radius: 14px;
+}
+
+body:not(.home) .award-row:last-child {
+    margin-bottom: 0;
+}
+
+body:not(.home) .overview-card .overview-kicker {
+    color: #facc15;
+}
+
+body:not(.home) .contact-form ::placeholder {
+    color: #64748b;
+}
+
+/* .page has z-index: 1 (react-additions.css), which traps the image viewer
+   and resume modal (z-index 2000-3000) under the navbar. Let them escape;
+   .page still paints above the fixed grid because it comes later in the DOM. */
+body:not(.home) .page {
+    z-index: auto;
+}
+
+/* ---------- Avatar scenes (AvatarScene.jsx) ----------
+   One illustrated scene per page, next to the page heading. */
+.avatar-scene svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden; /* cut the body flat at the bottom edge */
+}
+
+/* Scene under a column of text (Contact: no room beside its heading) */
+@media (max-width: 768px) {
+    .avatar-scene {
+        display: none;
+    }
+}
+
+/* Idle animations from the mockup */
+.scene-breathe { animation: sceneBreathe 4.5s ease-in-out infinite; }
+.scene-blink { transform-box: fill-box; transform-origin: center; animation: sceneBlink 4.2s infinite; }
+.scene-wave { transform-box: fill-box; transform-origin: 50% 100%; animation: sceneWave 1.8s ease-in-out infinite; }
+.scene-wave-lines { animation: sceneFade 1.8s ease-in-out infinite; }
+.scene-bob { animation: sceneBob 3s ease-in-out infinite; }
+.scene-steam { animation: sceneSteam 2.4s ease-in-out infinite; }
+.scene-twinkle { transform-box: fill-box; transform-origin: center; animation: sceneTwinkle 2s ease-in-out infinite; }
+.scene-confetti { animation: sceneFall 3s linear infinite; }
+.scene-lift { animation: sceneBob 2.2s ease-in-out infinite; }
+.scene-drip { animation: sceneDrip 2.6s ease-in infinite; }
+.scene-pow { animation: sceneFade 1.2s ease-in-out infinite; }
+.scene-fly { animation: sceneBob 2.6s ease-in-out infinite; }
+
+@keyframes sceneBreathe { 50% { transform: translateY(-4px); } }
+@keyframes sceneBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes sceneWave { 0%, 100% { rotate: -8deg; } 50% { rotate: 14deg; } }
+@keyframes sceneFade { 50% { opacity: 0.2; } }
+@keyframes sceneBob { 50% { transform: translateY(-8px); } }
+@keyframes sceneSteam { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes sceneTwinkle { 50% { opacity: 0.35; scale: 0.6; } }
+@keyframes sceneFall { 0% { transform: translateY(-30px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(80px); opacity: 0; } }
+@keyframes sceneDrip { 0%, 30% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(40px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .avatar-scene * {
+        animation: none !important;
+    }
+}
+
+/* Avatar right next to a page title, in the empty space after it.
+   Negative vertical margins keep the title row its normal height, so the
+   avatar overhangs into blank space instead of pushing content down.
+   Used on About, Projects and Awards. */
+.title-with-avatar {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.title-avatar {
+    --avatar-h: clamp(110px, 10.5vw, 160px);
+    flex-shrink: 0;
+    margin: -50px 0;
+    transform: translateY(30px); /* a little lower than centre */
+    pointer-events: none;
+}
+
+.title-avatar svg {
+    height: var(--avatar-h);
+    width: auto;
+}
+
+/* Projects: the filter pills sit just below the title, so keep the avatar
+   smaller and inside the gaps above and below the title instead */
+.title-avatar--projects {
+    --avatar-h: clamp(100px, 9.5vw, 140px);
+    margin: -40px 0 0;
+    transform: none;
+}
+
+/* Awards: centred on the title instead of dropped into the kicker row, a bit
+   smaller, and the cut-off bottom of the body fades out instead of ending in
+   a hard edge */
+.title-avatar--awards {
+    --avatar-h: clamp(100px, 9vw, 135px);
+    margin: -40px 0;
+    transform: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+}
+
+/* About's black card starts closer on narrower screens, so only nudge it */
+@media (max-width: 1199px) {
+    .title-avatar {
+        transform: translateY(8px);
+    }
+
+    .title-avatar--projects,
+    .title-avatar--awards {
+        transform: none;
+    }
+}
+
+/* Single-column layouts: no empty space beside the titles */
+@media (max-width: 968px) {
+    .title-avatar {
+        display: none;
+    }
+}
+
+/* About: the "See my skills in action" button ends on the same line as the
+   bottom of the black Core Expertise card beside it */
+.about-cta {
+    margin-top: 1rem;
+}
+
+@media (min-width: 969px) {
+    body:not(.home) .about-grid {
+        align-items: stretch;
+    }
+
+    body:not(.home) .about-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    body:not(.home) .about-cta {
+        margin-top: auto;
+    }
+}
+
+/* Contact: a more compact form card, so it fits on one screen */
+.contact-card {
+    padding: 2.25rem 2.5rem;
+}
+
+body:not(.home) .contact-card .contact-form {
+    gap: 1.1rem;
+}
+
+body:not(.home) .contact-card .form-group {
+    gap: 0.45rem;
+}
+
+body:not(.home) #contactForm input,
+body:not(.home) #contactForm textarea {
+    padding: 0.9rem 1.1rem;
+}
+
+body:not(.home) .contact-card .contact-btn {
+    height: 54px;
+}
+
+@media (max-width: 768px) {
+    .contact-card {
+        padding: 1.75rem 1.5rem;
+    }
+}
+
+/* Contact: short intro under the heading */
+body:not(.home) .contact-section .contact-heading {
+    margin-bottom: 1.25rem;
+}
+
+.contact-intro {
+    max-width: 30rem;
+    margin-bottom: 2.25rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--text-muted);
+}

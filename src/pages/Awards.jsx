@@ -1,13 +1,15 @@
 import { awardGroups } from '../data.js'
 import usePageTitle from '../usePageTitle.js'
+import AvatarScene from '../components/AvatarScene.jsx'
 
 export default function Awards() {
   usePageTitle('Awards')
 
   return (
     <section className="section reveal">
-      <div className="section-title" style={{ marginBottom: '3rem' }}>
+      <div className="section-title title-with-avatar" style={{ marginBottom: '3rem' }}>
         <h2>Awards &amp; Honours</h2>
+        <AvatarScene scene="awards" className="title-avatar title-avatar--awards" />
       </div>
 
       {awardGroups.map((group) => (

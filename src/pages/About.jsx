@@ -5,6 +5,7 @@ import usePageTitle from '../usePageTitle.js'
 import useFetch from '../hooks/useFetch.js'
 import { githubUrls } from '../github.js'
 import FetchStatus from '../components/FetchStatus.jsx'
+import AvatarScene from '../components/AvatarScene.jsx'
 
 export default function About() {
   usePageTitle('About')
@@ -13,12 +14,14 @@ export default function About() {
 
   return (
     <section className="section reveal">
-      <div className="section-title" style={{ marginBottom: '2rem' }}>
+      <div className="section-title title-with-avatar" style={{ marginBottom: '2rem' }}>
         <h2>The Foundation</h2>
+        {/* Sits in the empty space right of the title, before the black card */}
+        <AvatarScene scene="about" className="title-avatar" />
       </div>
 
       <div className="about-grid">
-        <div>
+        <div className="about-copy">
           <h3 className="about-heading">Academics &amp; Strategy</h3>
           <p className="about-text">
             My academic career at Nanyang Polytechnic, where I am currently specialising in Applied AI &amp;
@@ -35,7 +38,7 @@ export default function About() {
             ensuring that every project I lead delivers measurable value and fosters long-term organisational growth
             through the lens of data-driven integrity.
           </p>
-          <Link to="/projects" className="btn btn-dark" style={{ marginTop: '1rem' }}>
+          <Link to="/projects" className="btn btn-dark about-cta">
             See My Skills In Action <i className="fas fa-arrow-right" aria-hidden="true"></i>
           </Link>
         </div>

@@ -140,7 +140,7 @@ function ContactForm() {
           <div className={`form-group ${error ? 'error' : ''}`} key={f.name}>
             <label htmlFor={f.name}>{f.label}</label>
             {f.name === 'message' ? (
-              <textarea rows={4} {...props} />
+              <textarea rows={3} {...props} />
             ) : (
               <input type={f.type} autoComplete={f.autoComplete} {...props} />
             )}
@@ -218,10 +218,9 @@ export default function Contact() {
               LET'S START <br /> A DIALOGUE.
             </h2>
             <p className="contact-intro">
-              Open for collaborations, technical enquiries, and discussions on the future of AI. Direct communication
-              is the key to engineering successful solutions.
+              Have a project in mind, an internship opening, or just want to talk about AI and data? Send me a
+              message and I&rsquo;ll get back to you.
             </p>
-
             <div className="contact-actions">
               <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
                 <i className="fab fa-linkedin-in" aria-hidden="true"></i>
@@ -240,7 +239,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div className="luxe-card" style={{ padding: '3rem' }}>
+          <div className="luxe-card contact-card">
             <ContactForm />
           </div>
         </div>

@@ -352,13 +352,6 @@ button.close-viewer {
     margin-bottom: 2rem;
 }
 
-.contact-intro {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 4rem;
-}
-
 .contact-actions {
     display: flex;
     flex-direction: column;

@@ -8,6 +8,7 @@ import { asset } from '../asset.js'
 import ProjectCard from '../components/ProjectCard.jsx'
 import ImageViewer from '../components/ImageViewer.jsx'
 import usePageTitle from '../usePageTitle.js'
+import AvatarScene from '../components/AvatarScene.jsx'
 
 // Smooth-scrolls to the GitHub section and puts #github-repos in the URL,
 // so the link can be shared and opens straight at the repos (see Layout.jsx)
@@ -48,8 +49,9 @@ export default function Projects() {
           </span>
         </a>
 
-        <div className="section-title" style={{ marginBottom: '2rem' }}>
+        <div className="section-title title-with-avatar" style={{ marginBottom: '2rem' }}>
           <h2>Featured Projects</h2>
+          <AvatarScene scene="projects" className="title-avatar title-avatar--projects" />
         </div>
 
         <div className="filter-bar" role="toolbar" aria-label="Filter projects by technology">

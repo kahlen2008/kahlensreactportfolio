@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 /**
  * Avatar scenes for the About, Projects and Awards pages.
  * Same character as the home intro. Converted from the avatar-scenes mockup.
@@ -36,11 +38,11 @@ const scenes = {
       <path d="M292,430 Q336,416 356,382" fill="none" stroke="#1c1c1c" strokeWidth="46" strokeLinecap="round"/><g transform="translate(342,280) rotate(10)"><g className="scene-wave">
       <rect x="-21" y="-50" width="10" height="32" rx="5" fill="#ffd5bd"/><rect x="-10" y="-50" width="10" height="32" rx="5" fill="#ffd5bd"/><rect x="1" y="-50" width="10" height="32" rx="5" fill="#ffd5bd"/><rect x="12" y="-50" width="10" height="32" rx="5" fill="#ffd5bd"/><ellipse cx="0" cy="-8" rx="25" ry="24" fill="#ffd5bd"/>
       <ellipse cx="-26" cy="-6" rx="8" ry="15" transform="rotate(-35 -26 -6)" fill="#ffd5bd"/>
-      <path d="M-10,0 Q0,6 10,0" fill="none" stroke="#eeac8e" strokeWidth="2.5" strokeLinecap="round"/></g></g><path className="scene-wave-lines" d="M392,214 Q404,236 396,262 M412,204 Q428,236 416,272" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round"/><g transform="translate(-90,70)"><g className="scene-bob">
-      <rect x="0" y="0" width="190" height="56" rx="18" fill="#fff" stroke="#141414" strokeWidth="3"/>
-      <path d="M138,54 L182,80 L164,54" fill="#fff" stroke="#141414" strokeWidth="3" strokeLinejoin="round"/>
-      <path d="M139,52 L163,52" stroke="#fff" strokeWidth="5"/>
-      <text x="95.0" y="37" textAnchor="middle" fontFamily="Outfit, sans-serif" fontWeight="800" fontSize="24" fill="#141414">{"hi, i'm kahlen"}</text></g></g></g>
+      <path d="M-10,0 Q0,6 10,0" fill="none" stroke="#eeac8e" strokeWidth="2.5" strokeLinecap="round"/></g></g><path className="scene-wave-lines" d="M392,214 Q404,236 396,262 M412,204 Q428,236 416,272" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round"/><g transform="translate(-102,70)"><g className="scene-bob">
+      <rect x="0" y="0" width="202" height="56" rx="18" fill="#fff" stroke="#141414" strokeWidth="3"/>
+      <path d="M150,54 L194,80 L176,54" fill="#fff" stroke="#141414" strokeWidth="3" strokeLinejoin="round"/>
+      <path d="M151,52 L175,52" stroke="#fff" strokeWidth="5"/>
+      <text x="101.0" y="37" textAnchor="middle" fontFamily="Outfit, sans-serif" fontWeight="800" fontSize="24" fill="#141414">{"hi, i'm kahlen!"}</text></g></g></g>
     </>
   ),
   projects: (
@@ -127,18 +129,42 @@ const scenes = {
 // Each scene cropped to its drawing (the mockup used one wide frame for all).
 // The bottom edge cuts the body flat at the shirt hem (y = 460).
 const viewBoxes = {
-  about: '-100 40 540 420',
+  about: '-106 40 546 420',
   projects: '50 40 410 440',
   awards: '-110 30 640 430',
 }
 
 // viewBox: optional crop of the scene, e.g. just the avatar without its props
-export default function AvatarScene({ scene, className = '', viewBox }) {
+// waveOnClick: the avatar is a button that waves once when clicked
+export default function AvatarScene({ scene, className = '', viewBox, waveOnClick = false }) {
+  const [waving, setWaving] = useState(false)
+  const classes = `avatar-scene avatar-scene--${scene} ${className}${waving ? ' is-waving' : ''}`
+  const svg = (
+    <svg viewBox={viewBox ?? viewBoxes[scene]} focusable="false" aria-hidden="true">
+      {scenes[scene]}
+    </svg>
+  )
+
+  if (!waveOnClick) {
+    return (
+      <div className={classes} aria-hidden="true">
+        {svg}
+      </div>
+    )
+  }
+
   return (
-    <div className={`avatar-scene avatar-scene--${scene} ${className}`} aria-hidden="true">
-      <svg viewBox={viewBox ?? viewBoxes[scene]} focusable="false">
-        {scenes[scene]}
-      </svg>
-    </div>
+    <button
+      type="button"
+      className={`${classes} avatar-scene--clickable`}
+      aria-label="Wave hello"
+      onClick={() => setWaving(true)}
+      // the wave runs a few times, then stops until the next click
+      onAnimationEnd={(e) => {
+        if (e.animationName === 'sceneWaveOnce') setWaving(false)
+      }}
+    >
+      {svg}
+    </button>
   )
 }

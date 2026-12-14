@@ -487,7 +487,6 @@ button.close-viewer {
 .repos-intro {
     color: var(--text-muted);
     margin-bottom: 2rem;
-    max-width: 640px;
 }
 
 .repo-grid {

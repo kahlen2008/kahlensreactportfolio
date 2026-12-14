@@ -17,7 +17,7 @@ export default function About() {
       <div className="section-title title-with-avatar" style={{ marginBottom: '2rem' }}>
         <h2>The Foundation</h2>
         {/* Sits in the empty space right of the title, before the black card */}
-        <AvatarScene scene="about" className="title-avatar" />
+        <AvatarScene scene="about" className="title-avatar" waveOnClick />
       </div>
 
       <div className="about-grid">

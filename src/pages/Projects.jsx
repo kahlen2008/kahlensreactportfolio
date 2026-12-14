@@ -97,6 +97,9 @@ function GitHubRepos() {
 
   const all = repos ?? []
   const languages = [...new Set(all.map((repo) => repo.language).filter(Boolean))].sort()
+  // Every card's title uses one font size, small enough for the longest repo
+  // name to fit on one line (from all repos, so it doesn't change when filtering)
+  const longestName = Math.max(12, ...all.map((repo) => repo.name.length))
   const shown = language === 'All' ? all : all.filter((repo) => repo.language === language)
 
   return (
@@ -129,7 +132,7 @@ function GitHubRepos() {
             ))}
           </div>
 
-          <div className="repo-grid" key={language}>
+          <div className="repo-grid" key={language} style={{ '--name-len': longestName }}>
             {shown.map((repo) => (
               <RepoCard repo={repo} key={repo.id} />
             ))}
@@ -151,7 +154,7 @@ function RepoCard({ repo }) {
     <article className="luxe-card repo-card card-enter">
       <div className="repo-card-top">
         <i className="fas fa-book-bookmark" aria-hidden="true"></i>
-        <h3>
+        <h3 title={repo.name}>
           <Link to={detailPath}>{repo.name}</Link>
         </h3>
       </div>

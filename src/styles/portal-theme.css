@@ -440,6 +440,59 @@ body:not(.home) .page {
     }
 }
 
+/* Clickable avatar (About): a small, slow hand sway at rest, and a big
+   wave with the motion lines when clicked */
+.avatar-scene--clickable {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto !important;
+}
+
+.avatar-scene--clickable:focus-visible {
+    outline: 3px solid var(--accent-yellow);
+    outline-offset: 6px;
+    border-radius: 16px;
+}
+
+.avatar-scene--clickable .scene-wave {
+    animation: sceneWaveIdle 2.6s ease-in-out infinite;
+}
+
+.avatar-scene--clickable .scene-wave-lines {
+    animation: none;
+}
+
+.avatar-scene--clickable .scene-wave-lines {
+    opacity: 0;
+}
+
+/* user-started and short, so it plays even with reduced motion on */
+.avatar-scene--clickable.is-waving .scene-wave {
+    animation: sceneWaveOnce 0.45s ease-in-out 4 !important;
+}
+
+.avatar-scene--clickable.is-waving .scene-wave-lines {
+    animation: sceneWaveLines 1.8s ease-in-out !important;
+}
+
+@keyframes sceneWaveIdle {
+    0%, 100% { rotate: -3deg; }
+    50% { rotate: 6deg; }
+}
+
+@keyframes sceneWaveOnce {
+    0%, 100% { rotate: -8deg; }
+    50% { rotate: 22deg; }
+}
+
+@keyframes sceneWaveLines {
+    0%, 100% { opacity: 0; }
+    20%, 80% { opacity: 1; }
+}
+
 /* Avatar right next to a page title, in the empty space after it.
    Negative vertical margins keep the title row its normal height, so the
    avatar overhangs into blank space instead of pushing content down.
@@ -562,4 +615,20 @@ body:not(.home) .contact-section .contact-heading {
     font-size: 1.1rem;
     line-height: 1.7;
     color: var(--text-muted);
+}
+
+/* Repo cards: keep the repo name on one line. All titles share one size,
+   set from the longest name (--name-len on .repo-grid), down to a minimum;
+   only then would a name get cut off with "…" */
+.repo-card-top {
+    container-type: inline-size;
+}
+
+.repo-card-top h3 {
+    min-width: 0;
+    font-size: clamp(0.85rem, calc((100cqi - 2.5rem) / (var(--name-len, 12) * 0.6)), 1.2rem);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    overflow-wrap: normal;
 }

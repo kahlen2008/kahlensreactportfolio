@@ -55,6 +55,11 @@ export default function Home() {
       return () => document.body.classList.remove('reduced-motion')
     }
 
+    // Always start the portal from the face. The previous page (or a refresh) can
+    // leave the window scrolled down, which would open the page mid-animation.
+    window.scrollTo(0, 0)
+    ScrollTrigger.clearScrollMemory('manual')
+
     const lenis = new Lenis({ lerp: 0.1 })
     lenis.on('scroll', ScrollTrigger.update)
     const tick = (time) => lenis.raf(time * 1000)
@@ -62,6 +67,9 @@ export default function Home() {
     gsap.ticker.lagSmoothing(0)
 
     let typingTimer = null
+    let snapTimer = null
+    let typeStartAt = 1
+    let typeResetAt = 0
     let isTyped = false
 
     const resetTyping = () => {
@@ -133,18 +141,20 @@ export default function Home() {
       window.addEventListener('mousemove', onMouseMove)
 
       // The scroll-driven portal
-      gsap.timeline({
+      const portal = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
           trigger: intro,
           start: 'top top',
-          end: () => '+=' + window.innerHeight * 2.5,
+          end: () => '+=' + window.innerHeight * 2,
           pin: true,
           scrub: 1,
           anticipatePin: 1,
+          // Type "> hello_world.py" as soon as the content appears, and clear it
+          // again when scrolling back above that point
           onUpdate: (self) => {
-            if (self.progress < 0.75 && isTyped) resetTyping()
-            else if (self.progress >= 0.84 && !isTyped) startTyping()
+            if (self.progress < typeResetAt && isTyped) resetTyping()
+            else if (self.progress >= typeStartAt && !isTyped) startTyping()
           },
         },
       })
@@ -161,17 +171,48 @@ export default function Home() {
         .to('.float-tag', { scale: 0, autoAlpha: 0, stagger: 0.04, duration: 0.35, ease: 'back.in(2)' }, 0.45)
         // 3. dive into the mouth
         .to('#faceWrap', { scale: 30, duration: 1, ease: 'power3.in' }, 1.15)
-        .to('#introStage', { backgroundColor: '#0a0a0a', duration: 0.15 }, 1.95)
+        // Both colours are given: a plain .to() would remember whatever colour the
+        // stage had when GSAP first read it, and that can be "transparent" (the
+        // black page behind) if the body didn't have its .home class yet
+        .fromTo(
+          '#introStage',
+          { backgroundColor: '#2563eb' },
+          { backgroundColor: '#0a0a0a', duration: 0.15, immediateRender: false },
+          1.95,
+        )
         // 4. black screen with content
         .to('#revealScreen', { autoAlpha: 1, duration: 0.05 }, 2.1)
         .to('.reveal-item', { autoAlpha: 1, y: 0, stagger: 0.1, duration: 0.45, ease: 'power3.out' }, 2.12)
         .call(startTyping, null, 2.15)
         // 5. small hold before unpinning
         .to({}, { duration: 0.35 })
+
+      // Between the mouth filling the screen (~1.8s on the timeline) and the
+      // content fading in (~2.45s) the whole screen is black. If the scroll stops
+      // in that stretch, glide on to the content (or back out, when scrolling up),
+      // so the page never sits on a plain black screen.
+      const total = portal.duration()
+      typeStartAt = 2.12 / total
+      typeResetAt = 2.05 / total
+      const blackFrom = 1.8 / total
+      const blackTo = 2.45 / total
+      const st = portal.scrollTrigger
+      let lastDirection = 1
+      lenis.on('scroll', ({ direction }) => {
+        if (direction) lastDirection = direction
+        clearTimeout(snapTimer)
+        snapTimer = setTimeout(() => {
+          const p = st.progress
+          if (p <= blackFrom || p >= blackTo) return
+          const target = lastDirection > 0 ? blackTo + 0.02 : blackFrom - 0.06
+          lenis.scrollTo(st.start + target * (st.end - st.start), { duration: 0.6 })
+        }, 180)
+      })
     }, intro)
 
     return () => {
       clearTimeout(typingTimer)
+      clearTimeout(snapTimer)
       window.removeEventListener('mousemove', onMouseMove)
       ctx.revert()
       gsap.ticker.remove(tick)

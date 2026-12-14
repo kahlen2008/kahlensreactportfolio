@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
@@ -12,7 +12,9 @@ export default function Layout() {
   const isHome = pathname === '/'
 
   // The home page has its own dark "portal" theme, scoped to body.home in home.css
-  useEffect(() => {
+  // useLayoutEffect so the class is on the body before the page paints and
+  // before the home intro's animations read its colours
+  useLayoutEffect(() => {
     document.body.classList.toggle('home', isHome)
   }, [isHome])
 
